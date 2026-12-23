@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+pc/dist/
+phone/.expo/
+phone/android/
+*.apk
+snapshot.bmp

@@ -1,0 +1,9 @@
+com.simplecam.stream.phone-stream-pngs-0 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\build\generated\res\pngs\release
+com.simplecam.stream.phone-stream-updated_navigation_xml-1 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\build\generated\updated_navigation_xml\release
+com.simplecam.stream.phone-stream-mergeReleaseResources-2 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.simplecam.stream.phone-stream-mergeReleaseResources-3 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.simplecam.stream.phone-stream-release-4 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\build\intermediates\merged_res\release\mergeReleaseResources
+com.simplecam.stream.phone-stream-release-5 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\build\intermediates\packaged_res\release\packageReleaseResources
+com.simplecam.stream.phone-stream-main-6 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\src\main\res
+com.simplecam.stream.phone-stream-release-7 C:\Users\nikou\Desktop\PhoneWebcam\phone\modules\phone-stream\android\src\release\res
+gradleHome-0 C:\Users\nikou\.gradle

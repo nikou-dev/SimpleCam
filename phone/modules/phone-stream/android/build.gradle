@@ -1,0 +1,23 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.simplecam.stream'
+version = '1.0.0'
+
+android {
+  namespace "com.simplecam.stream"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+dependencies {
+  // React Native brings this one too, so it doesn't make the app bigger.
+  implementation 'com.squareup.okhttp3:okhttp:4.9.2'
+}
