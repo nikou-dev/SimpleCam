@@ -14,7 +14,6 @@ from modules.ui.controls import QUALITIES
 from modules.ui.theme import THEMES, styled, tint_title_bar
 
 SETTINGS = Path(os.environ["LOCALAPPDATA"]) / "SimpleCam" / "settings.json"
-OLD_SETTINGS = SETTINGS.parent.parent / "PhoneWebcam" / "settings.json"  # from before 1.1
 DEFAULT_KEYS = {
     "Start / Stop": "Space",
     "Rotate left": "Shift+R",
@@ -56,8 +55,7 @@ QKeySequenceEdit QLineEdit:focus { border-color: {accent}; }
 def read():
     """What is in the file; a missing or broken one counts as empty."""
     try:
-        file = SETTINGS if SETTINGS.exists() else OLD_SETTINGS
-        saved = json.loads(file.read_text(encoding="utf-8"))
+        saved = json.loads(SETTINGS.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     return saved if isinstance(saved, dict) else {}

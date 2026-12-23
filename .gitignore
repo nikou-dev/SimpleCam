@@ -3,5 +3,6 @@ __pycache__/
 pc/dist/
 phone/.expo/
 phone/android/
+phone/modules/*/android/build/
 *.apk
 snapshot.bmp

@@ -87,39 +87,8 @@ FunctionEnd
   ${EndIf}
 !macroend
 
-; Before 1.1 this was called PhoneWebcam.
-!macro REMOVE_OLD_CAMERA arch regsvr
-  ${If} ${FileExists} "$1\${arch}\phonewebcam.dll"
-    ExecWait '"${regsvr}" /u /s "$1\${arch}\phonewebcam.dll"'
-  ${EndIf}
-!macroend
-Function RemoveOldName
-  StrCpy $1 "$PROGRAMFILES64\PhoneWebcam"
-  IfFileExists "$1\*.*" 0 done
-  ${If} ${FileExists} "$LOCALAPPDATA\PhoneWebcam\settings.json"
-  ${AndIfNot} ${FileExists} "$LOCALAPPDATA\SimpleCam\settings.json"
-    CreateDirectory "$LOCALAPPDATA\SimpleCam"
-    CopyFiles /SILENT "$LOCALAPPDATA\PhoneWebcam\settings.json" "$LOCALAPPDATA\SimpleCam\settings.json"
-  ${EndIf}
-  ${If} ${FileExists} "$1\Uninstall.exe"
-    again:
-    ExecWait '"$1\Uninstall.exe" /S _?=$1' $0
-    ${If} $0 != 0
-      MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "PhoneWebcam, the old version, is open. Close it and click Retry." /SD IDCANCEL IDRETRY again
-      SetErrorLevel 1
-      Quit
-    ${EndIf}
-  ${EndIf}
-  !insertmacro REMOVE_OLD_CAMERA "x64" "$WINDIR\Sysnative\regsvr32.exe"
-  !insertmacro REMOVE_OLD_CAMERA "x86" "$SYSDIR\regsvr32.exe"
-  RMDir /r /REBOOTOK "$1"
-  done:
-FunctionEnd
-
 Section
   Call WaitUntilClosed
-  DetailPrint "Looking for the old version..."
-  Call RemoveOldName
   RMDir /r "$INSTDIR\app"
   SetOutPath "$INSTDIR\app"
   File /r "${APP}\*"

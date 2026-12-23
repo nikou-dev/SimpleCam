@@ -21,16 +21,6 @@ set FAILED=
 if not exist "%SRC%\x86\simplecam.dll" goto missing
 if not exist "%SRC%\x64\simplecam.dll" goto missing
 
-rem Before 1.1 this was called PhoneWebcam.
-set "OLD=%ProgramFiles%\PhoneWebcam"
-if exist "%OLD%\x64\phonewebcam.dll" "%SystemRoot%\System32\regsvr32.exe" /u /s "%OLD%\x64\phonewebcam.dll"
-if exist "%OLD%\x86\phonewebcam.dll" if exist "%SystemRoot%\SysWOW64\regsvr32.exe" "%SystemRoot%\SysWOW64\regsvr32.exe" /u /s "%OLD%\x86\phonewebcam.dll"
-for %%A in (x64 x86) do (
-  del /q "%OLD%\%%A\phonewebcam*" >nul 2>&1
-  rmdir "%OLD%\%%A" >nul 2>&1
-)
-rmdir "%OLD%" >nul 2>&1
-
 if exist "%SystemRoot%\SysWOW64\regsvr32.exe" (
   call :put x64 "%SystemRoot%\System32\regsvr32.exe"
   call :put x86 "%SystemRoot%\SysWOW64\regsvr32.exe"
